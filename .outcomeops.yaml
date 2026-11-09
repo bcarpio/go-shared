@@ -1,0 +1,12 @@
+version: "1.0"
+code_generation:
+  backend: "go"
+project_context: |
+  go-shared is the PRODUCER repo in the Go cross-repo symbol-resolution test pair
+  (consumer = go-consumer). Package mathx exports Add and Multiply; go-consumer
+  imports github.com/bcarpio/go-shared/mathx and calls them across the repo
+  boundary (ADR-056).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["go"]
